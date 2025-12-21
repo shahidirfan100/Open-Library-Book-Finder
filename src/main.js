@@ -20,7 +20,6 @@ async function main() {
             fields = '*',
             sort = 'relevance',
             language = '',
-            enableHtmlFallback = false,
             proxyConfiguration,
         } = input;
 
@@ -128,8 +127,7 @@ async function main() {
             log.error(`JSON API failed: ${apiError.message}`);
 
             // Priority 2: HTML fallback
-            if (enableHtmlFallback) {
-                log.info('Falling back to HTML parsing...');
+            log.info('Falling back to HTML parsing...');
                 
                 const htmlUrl = `https://openlibrary.org/search?q=${encodeURIComponent(searchQuery)}&limit=${RESULTS_LIMIT}`;
                 
@@ -181,9 +179,6 @@ async function main() {
                 });
 
                 await crawler.run([htmlUrl]);
-            } else {
-                throw new Error('JSON API failed and HTML fallback is disabled. Enable "enableHtmlFallback" in input to use HTML parsing.');
-            }
         }
 
         log.info('Scraping completed successfully');

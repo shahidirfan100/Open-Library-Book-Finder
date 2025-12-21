@@ -81,13 +81,6 @@
       "editor": "textfield",
       "example": "eng"
     },
-    "enableHtmlFallback": {
-      "title": "Enable HTML Fallback",
-      "type": "boolean",
-      "description": "If JSON API fails, fallback to HTML parsing. Generally not needed.",
-      "default": false,
-      "editor": "checkbox"
-    },
     "proxyConfiguration": {
       "title": "Proxy Configuration",
       "type": "object",
