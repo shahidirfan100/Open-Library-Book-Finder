@@ -1,0 +1,25 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Open Library Book Finder Output",
+    "description": "Structured book data from Open Library with multiple view options",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Overview",
+            "description": "Quick view of books with covers and basic information",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "detailed": {
+            "type": "string",
+            "title": "Detailed View",
+            "description": "Comprehensive book data including subjects, publishers, and ratings",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=detailed"
+        },
+        "allData": {
+            "type": "string",
+            "title": "All Data",
+            "description": "Complete dataset without transformation",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

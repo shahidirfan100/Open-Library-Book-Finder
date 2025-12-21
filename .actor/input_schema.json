@@ -1,0 +1,103 @@
+{
+  "title": "Open Library Book Finder",
+  "description": "Search and extract comprehensive book data from Open Library using their JSON API. Supports advanced search by title, author, subject, ISBN, and more.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "General Search Query",
+      "type": "string",
+      "description": "General search term to find books. Can be combined with other search fields.",
+      "editor": "textfield",
+      "prefill": "javascript",
+      "example": "python programming"
+    },
+    "title": {
+      "title": "Book Title",
+      "type": "string",
+      "description": "Search for books by title. Use title: prefix in query or specify here separately.",
+      "editor": "textfield",
+      "example": "The Great Gatsby"
+    },
+    "author": {
+      "title": "Author Name",
+      "type": "string",
+      "description": "Search for books by author name. Use author: prefix in query or specify here separately.",
+      "editor": "textfield",
+      "example": "J.K. Rowling"
+    },
+    "subject": {
+      "title": "Subject/Category",
+      "type": "string",
+      "description": "Search books by subject or category (e.g., 'science fiction', 'history', 'programming').",
+      "editor": "textfield",
+      "example": "science fiction"
+    },
+    "isbn": {
+      "title": "ISBN",
+      "type": "string",
+      "description": "Search for a specific book by ISBN-10 or ISBN-13.",
+      "editor": "textfield",
+      "example": "9780140328721"
+    },
+    "resultsLimit": {
+      "title": "Maximum Results",
+      "type": "integer",
+      "description": "Maximum number of books to retrieve (1-1000). Default is 100.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "editor": "number"
+    },
+    "offset": {
+      "title": "Results Offset",
+      "type": "integer",
+      "description": "Number of results to skip (for pagination). Default is 0.",
+      "minimum": 0,
+      "default": 0,
+      "editor": "number"
+    },
+    "fields": {
+      "title": "Fields to Return",
+      "type": "string",
+      "description": "Comma-separated list of fields to return (* for all fields). Available fields: key, title, author_name, first_publish_year, isbn, subject, etc.",
+      "default": "*",
+      "editor": "textfield",
+      "example": "key,title,author_name,isbn"
+    },
+    "sort": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort results by specific criteria.",
+      "default": "relevance",
+      "editor": "select",
+      "enum": ["relevance", "new", "old", "random", "rating"],
+      "enumTitles": ["Relevance", "Newest First", "Oldest First", "Random", "Rating"]
+    },
+    "language": {
+      "title": "Language Filter",
+      "type": "string",
+      "description": "Filter books by language code (e.g., 'eng' for English, 'spa' for Spanish).",
+      "editor": "textfield",
+      "example": "eng"
+    },
+    "enableHtmlFallback": {
+      "title": "Enable HTML Fallback",
+      "type": "boolean",
+      "description": "If JSON API fails, fallback to HTML parsing. Generally not needed.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Proxy settings to use for requests. Recommended for large-scale scraping.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

@@ -1,0 +1,142 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Complete view of all book data with cover images, authors, and publication details",
+      "transformation": {
+        "fields": [
+          "cover_url",
+          "title",
+          "author_name",
+          "first_publish_year",
+          "edition_count",
+          "ratings_average",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "cover_url": {
+            "label": "Cover",
+            "format": "image"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "author_name": {
+            "label": "Authors",
+            "format": "array"
+          },
+          "first_publish_year": {
+            "label": "Year",
+            "format": "number"
+          },
+          "edition_count": {
+            "label": "Editions",
+            "format": "number"
+          },
+          "ratings_average": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "url": {
+            "label": "Open Library",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "detailed": {
+      "title": "Detailed",
+      "description": "Comprehensive book information including subjects, publishers, ISBNs, and reader statistics",
+      "transformation": {
+        "fields": [
+          "title",
+          "subtitle",
+          "author_name",
+          "first_publish_year",
+          "publisher",
+          "isbn",
+          "subject",
+          "number_of_pages_median",
+          "edition_count",
+          "language",
+          "ratings_average",
+          "ratings_count",
+          "want_to_read_count",
+          "url",
+          "cover_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "subtitle": {
+            "label": "Subtitle",
+            "format": "text"
+          },
+          "author_name": {
+            "label": "Authors",
+            "format": "array"
+          },
+          "first_publish_year": {
+            "label": "First Published",
+            "format": "number"
+          },
+          "publisher": {
+            "label": "Publishers",
+            "format": "array"
+          },
+          "isbn": {
+            "label": "ISBN",
+            "format": "array"
+          },
+          "subject": {
+            "label": "Subjects",
+            "format": "array"
+          },
+          "number_of_pages_median": {
+            "label": "Pages",
+            "format": "number"
+          },
+          "edition_count": {
+            "label": "Editions",
+            "format": "number"
+          },
+          "language": {
+            "label": "Languages",
+            "format": "array"
+          },
+          "ratings_average": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "ratings_count": {
+            "label": "Total Ratings",
+            "format": "number"
+          },
+          "want_to_read_count": {
+            "label": "Want to Read",
+            "format": "number"
+          },
+          "url": {
+            "label": "Open Library",
+            "format": "link"
+          },
+          "cover_url": {
+            "label": "Cover URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
