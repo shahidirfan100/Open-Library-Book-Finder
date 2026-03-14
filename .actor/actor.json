@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "open-library-book-finder",
   "title": "Open Library Book Finder",
-  "version": "1.0.0",
+  "version": "1.0",
   "buildTag": "latest",
   "dockerfile": "../Dockerfile",
   "readme": "../README.md",
@@ -12,6 +12,6 @@
   },
   "meta": {
     "templateId": "open-library-book-finder",
-    "generatedBy": "Claude Sonnet 4.5"
+    "generatedBy": "GPT-5 Codex"
   }
 }
