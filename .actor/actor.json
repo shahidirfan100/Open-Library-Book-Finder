@@ -9,9 +9,5 @@
   "input": "./input_schema.json",
   "storages": {
     "dataset": "./dataset_schema.json"
-  },
-  "meta": {
-    "templateId": "open-library-book-finder",
-    "generatedBy": "GPT-5 Codex"
   }
 }

@@ -63,19 +63,15 @@ async function main() {
         const input = (await Actor.getInput()) || {};
         const {
             query = '',
-            title = '',
             author = '',
             subject = '',
-            isbn = '',
-            resultsLimit = 100,
-            offset = 0,
-            fields = '*',
+            results_wanted = 20,
             sort = 'relevance',
             language = '',
             proxyConfiguration,
         } = input;
 
-        const RESULTS_LIMIT = Number.isFinite(+resultsLimit) ? Math.max(1, Math.min(+resultsLimit, 1000)) : 100;
+        const RESULTS_LIMIT = Number.isFinite(+results_wanted) ? Math.max(1, +results_wanted) : 20;
 
         const proxyConf = proxyConfiguration ? await Actor.createProxyConfiguration({ ...proxyConfiguration }) : undefined;
 
@@ -83,14 +79,17 @@ async function main() {
         const buildSearchQuery = () => {
             const parts = [];
             if (query) parts.push(query.trim());
-            if (title) parts.push(`title:${title.trim()}`);
             if (author) parts.push(`author:${author.trim()}`);
             if (subject) parts.push(`subject:${subject.trim()}`);
-            if (isbn) parts.push(`isbn:${isbn.trim()}`);
-            return parts.length > 0 ? parts.join(' ') : 'javascript';
+            return parts.length > 0 ? parts.join(' ') : '';
         };
 
         const searchQuery = buildSearchQuery();
+        if (!searchQuery) {
+            log.warning('No search criteria provided. Please specify a query, title, author, subject, or ISBN.');
+            await Actor.exit();
+            return;
+        }
         log.info(`Starting Open Library search for: "${searchQuery}"`);
 
         // Priority 1: JSON API approach
@@ -99,8 +98,6 @@ async function main() {
             const apiUrl = new URL('https://openlibrary.org/search.json');
             apiUrl.searchParams.set('q', searchQuery);
             apiUrl.searchParams.set('limit', String(RESULTS_LIMIT));
-            if (offset > 0) apiUrl.searchParams.set('offset', String(offset));
-            if (fields !== '*') apiUrl.searchParams.set('fields', fields);
             if (sort && sort !== 'relevance') apiUrl.searchParams.set('sort', sort);
             if (language) apiUrl.searchParams.set('language', language);
 
@@ -130,7 +127,6 @@ async function main() {
 
             if (docs.length === 0) {
                 log.warning('No books found for the given search criteria');
-                await Actor.exit();
                 return;
             }
 
@@ -183,7 +179,6 @@ async function main() {
 
             if (books.length === 0) {
                 log.warning('No valid non-empty books remained after cleanup and deduplication');
-                await Actor.exit();
                 return;
             }
 

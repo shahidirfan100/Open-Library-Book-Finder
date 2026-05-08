@@ -1,259 +1,183 @@
-# Open Library Book Finder
+# Open Library Book Finder Scraper
 
-<p align="center">
-  <strong>Search and extract comprehensive book data from Open Library's vast collection</strong>
-</p>
-
-<p align="center">
-  <a href="#overview">Overview</a> •
-  <a href="#features">Features</a> •
-  <a href="#input">Input</a> •
-  <a href="#output">Output</a> •
-  <a href="#examples">Examples</a>
-</p>
-
----
-
-## Overview
-
-Extract detailed book information from **Open Library**, the world's largest open library catalog with over 20 million books. This tool provides fast, reliable access to comprehensive bibliographic data including titles, authors, publishers, ISBNs, ratings, and cover images.
-
-Perfect for building book databases, research applications, e-commerce platforms, and reading recommendation systems.
-
-### What is Open Library?
-
-Open Library is a project of the Internet Archive that aims to create "one web page for every book ever published." It provides free access to book metadata, covers, and reading data for millions of titles.
-
----
+Extract comprehensive book data from Open Library with ease. Collect book details including titles, authors, ISBNs, publishers, and ratings at scale. Perfect for building book databases, market research, and academic analysis.
 
 ## Features
 
-- **Advanced Search**: Search by title, author, subject, ISBN, or general keywords
-- **Comprehensive Data**: Extract titles, authors, publication details, ISBNs, subjects, and ratings
-- **Cover Images**: Direct URLs to high-quality book cover images
-- **Reader Statistics**: Access ratings, reading counts, and popularity metrics
-- **Multiple Editions**: Track different editions and publication variations
-- **Language Filtering**: Filter results by language codes
-- **Pagination Support**: Handle large result sets with offset and limit controls
-- **Structured Output**: Clean, well-organized data ready for immediate use
-
----
-
-## Input
-
-### Basic Search Parameters
-
-| Parameter | Type | Description | Example |
-|-----------|------|-------------|---------|
-| `query` | string | General search term | "artificial intelligence" |
-| `title` | string | Search by book title | "The Great Gatsby" |
-| `author` | string | Filter by author name | "Stephen King" |
-| `subject` | string | Filter by subject/category | "science fiction" |
-| `isbn` | string | Search by ISBN-10 or ISBN-13 | "9780140328721" |
-
-### Configuration Options
-
-| Parameter | Type | Description | Default |
-|-----------|------|-------------|---------|
-| `resultsLimit` | integer | Maximum books to retrieve (1-1000) | 100 |
-| `offset` | integer | Number of results to skip | 0 |
-| `fields` | string | Fields to return (* for all) | "*" |
-| `sort` | string | Sort order: relevance, new, old, random, rating | "relevance" |
-| `language` | string | Language code filter | "" |
-| `proxyConfiguration` | object | Proxy settings | none |
-
----
-
-## Output
-
-Each book record includes comprehensive metadata:
-
-### Core Information
-- `key` - Open Library unique identifier
-- `title` - Book title
-- `subtitle` - Book subtitle (if available)
-- `author_name` - List of author names
-- `first_publish_year` - Year of first publication
-
-### Publication Details
-- `publisher` - List of publishers
-- `isbn` - ISBN numbers (up to 5)
-- `number_of_pages_median` - Median page count
-- `edition_count` - Total number of editions
-
-### Content Classification
-- `subject` - Book subjects/categories (up to 10)
-- `language` - Language codes
-- `person` - Notable people mentioned
-- `place` - Places mentioned
-- `time` - Time periods covered
-
-### Media & Images
-- `cover_i` - Cover image ID
-- `cover_url` - Direct URL to large cover image
-- `has_fulltext` - Whether full text is available
-
-### Reader Engagement
-- `ratings_average` - Average rating score
-- `ratings_count` - Total number of ratings
-- `want_to_read_count` - Users who want to read
-- `currently_reading_count` - Currently reading
-- `already_read_count` - Finished reading
-
-### Links
-- `url` - Open Library book page URL
-- `edition_key` - Edition identifiers
-
----
-
-## Examples
-
-### Basic Book Search
-
-```json
-{
-  "query": "python programming",
-  "resultsLimit": 50
-}
-```
-
-### Author-Specific Search
-
-```json
-{
-  "author": "J.K. Rowling",
-  "sort": "rating",
-  "resultsLimit": 20
-}
-```
-
-### ISBN Lookup
-
-```json
-{
-  "isbn": "9780140328721"
-}
-```
-
-### Subject-Based Search
-
-```json
-{
-  "subject": "machine learning",
-  "language": "eng",
-  "resultsLimit": 100
-}
-```
-
-### Advanced Configuration
-
-```json
-{
-  "query": "artificial intelligence",
-  "fields": "key,title,author_name,isbn,rating_average",
-  "sort": "rating",
-  "language": "eng",
-  "resultsLimit": 25,
-  "offset": 0
-}
-```
-
----
+- **Flexible Search** — Find books by general query, author name, or subject category.
+- **Rich Metadata** — Extract detailed information including publish years, page counts, and publishers.
+- **Image Collection** — Capture high-quality book cover URLs for visual displays.
+- **Global Reach** — Filter results by language to find books in specific regions.
+- **Advanced Sorting** — Order results by relevance, rating, or publication date.
 
 ## Use Cases
 
-### 📚 Book Database Creation
-Build comprehensive book catalogs with detailed metadata, cover images, and reader statistics.
+### Academic Research
+Gather extensive datasets for bibliographic analysis or literary studies. Track publication trends across different subjects and time periods.
 
-### 🔬 Academic Research
-Gather bibliographic data for literary analysis, publishing trends, and citation networks.
+### E-commerce & Bookstores
+Enrich your own book catalogs with high-quality metadata and cover images from one of the world's largest open book databases.
 
-### 🛒 E-commerce Integration
-Populate online bookstores with accurate product information and cover images.
-
-### 📖 Reading Applications
-Create recommendation engines, reading lists, and personal library management tools.
-
-### 📊 Data Analysis
-Analyze publishing patterns, author popularity, and reader preferences across genres.
+### Personal Library Management
+Build a searchable database of your own collection or wishlists by searching for specific authors or topics.
 
 ---
 
-## Data Quality
+## Input Parameters
 
-- **Source**: Official Open Library API with community-maintained data
-- **Accuracy**: Generally high for well-known titles and authors
-- **Completeness**: Varies by book - newer and popular titles have more complete data
-- **Updates**: Data is regularly updated by the Open Library community
-
----
-
-## Performance
-
-- **Speed**: Fast JSON API responses, typically under 2 seconds
-- **Limits**: Up to 1000 results per request
-- **Pagination**: Use offset parameter for larger datasets
-- **Rate Limits**: Respects Open Library API guidelines
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `query` | String | No | — | General search term to find books |
+| `author` | String | No | — | Search for books by author name |
+| `subject` | String | No | — | Search books by subject or category |
+| `results_wanted` | Integer | No | `20` | Maximum results to collect |
+| `sort` | String | No | `"relevance"` | Sort order (relevance, new, old, random, rating) |
+| `language` | String | No | — | Filter by language code (e.g., 'eng', 'spa') |
+| `proxyConfiguration` | Object | No | — | Proxy settings for reliable scraping |
 
 ---
 
-## Output Formats
+## Output Data
 
-Results are available in multiple formats:
-- **JSON** - Structured data for programmatic access
-- **CSV** - Spreadsheet-compatible format
-- **Excel** - Direct import to Excel/Google Sheets
-- **XML** - For content syndication
+Each item in the dataset contains:
 
----
-
-## Error Handling
-
-The tool includes robust error handling:
-- Automatic retries on temporary failures
-- Graceful handling of invalid search terms
-- Clear error messages for troubleshooting
-- Fallback mechanisms for API issues
-
----
-
-## Best Practices
-
-### Search Optimization
-- Use specific terms for better results
-- Combine multiple search parameters when possible
-- Start with smaller result limits for testing
-
-### Data Usage
-- Verify ISBN formats before searching
-- Author names may have variations across editions
-- Subject tags are community-contributed
-- Rating data may not be available for all books
+| Field | Type | Description |
+|-------|------|-------------|
+| `key` | String | Unique Open Library identifier |
+| `title` | String | Main title of the book |
+| `subtitle` | String | Subtitle if available |
+| `author_name` | Array | List of authors |
+| `first_publish_year` | Number | Year of first publication |
+| `number_of_pages_median` | Number | Median page count across editions |
+| `publisher` | Array | List of major publishers |
+| `isbn` | Array | List of ISBN-10 and ISBN-13 codes |
+| `language` | Array | Languages the book is available in |
+| `subject` | Array | Subject categories |
+| `ratings_average` | Number | Average user rating |
+| `url` | String | Direct link to the book page |
+| `cover_url` | String | URL to the high-resolution cover image |
 
 ---
 
-## Technical Specifications
+## Usage Examples
 
-- **API Endpoint**: Open Library Search API
-- **Data Format**: JSON
-- **Authentication**: Not required
-- **Rate Limiting**: Built-in compliance
-- **Response Time**: Typically < 2 seconds
+### Basic Search
+
+Find books about a specific topic:
+
+```json
+{
+    "query": "artificial intelligence",
+    "results_wanted": 20
+}
+```
+
+### Search by Author
+
+Find all books by a specific writer:
+
+```json
+{
+    "author": "Stephen King",
+    "sort": "rating",
+    "results_wanted": 50
+}
+```
+
+### Advanced Filtering
+
+Search for Spanish science fiction books:
+
+```json
+{
+    "subject": "science fiction",
+    "language": "spa",
+    "results_wanted": 100
+}
+```
 
 ---
 
-## License
+## Sample Output
 
-This project uses data from Open Library, which is available under open licensing terms.
+```json
+{
+    "key": "/works/OL1952010W",
+    "title": "Clean Code",
+    "subtitle": "A Handbook of Agile Software Craftsmanship",
+    "author_name": ["Robert C. Martin"],
+    "first_publish_year": 2008,
+    "number_of_pages_median": 431,
+    "publisher": ["Prentice Hall"],
+    "isbn": ["9780132350884", "0132350882"],
+    "language": ["eng"],
+    "subject": ["Computer programming", "Software engineering"],
+    "ratings_average": 4.5,
+    "url": "https://openlibrary.org/works/OL1952010W",
+    "cover_url": "https://covers.openlibrary.org/b/id/8230554-L.jpg"
+}
+```
+
+---
+
+## Tips for Best Results
+
+### Optimize Your Query
+- Use specific keywords for more accurate results.
+- If searching for an author, use the dedicated `author` field rather than just the general `query`.
+
+### Start Small for Testing
+- Use the default `results_wanted` of 20 to verify your search criteria.
+- Increase the limit once you are satisfied with the results.
+
+### Use Proxies for Scale
+- When extracting hundreds of books, enable Apify Proxy to avoid rate limiting.
+
+---
+
+## Integrations
+
+Connect your data with:
+
+- **Google Sheets** — Export for analysis
+- **Airtable** — Build searchable databases
+- **Slack** — Get notifications
+- **Webhooks** — Send to custom endpoints
+- **Make / Zapier** — Trigger automated workflows
+
+### Export Formats
+
+- **JSON** — For developers and APIs
+- **CSV** — For spreadsheet analysis
+- **Excel** — For business reporting
+- **XML** — For system integrations
+
+---
+
+## Frequently Asked Questions
+
+### Is the data up to date?
+The scraper pulls data directly from Open Library's live database, ensuring you get the most current information available.
+
+### Can I extract all ISBNs for a book?
+Yes, the actor collects available ISBNs, though it limits the list to the most relevant ones to keep the dataset clean.
+
+### What if a book has no cover?
+The `cover_url` field will be omitted or null if no cover image is found in the database.
 
 ---
 
 ## Support
 
-For questions or issues, please check the Apify platform documentation or contact support.
+For issues or feature requests, contact support through the Apify Console.
+
+### Resources
+
+- [Apify Documentation](https://docs.apify.com/)
+- [API Reference](https://docs.apify.com/api/v2)
 
 ---
 
-<p align="center">
-  <strong>Discover millions of books with Open Library Book Finder</strong>
-</p>
+## Legal Notice
+
+This actor is designed for legitimate data collection purposes. Users are responsible for ensuring compliance with Open Library's terms of service and applicable laws. Use data responsibly and respect rate limits.

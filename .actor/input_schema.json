@@ -1,28 +1,21 @@
 {
   "title": "Open Library Book Finder",
-  "description": "Search and extract comprehensive book data from Open Library using their JSON API. Supports advanced search by title, author, subject, ISBN, and more.",
+  "description": "Search and extract comprehensive book data from Open Library using their JSON API. Supports search by query, author, subject, and more.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "query": {
       "title": "General Search Query",
       "type": "string",
-      "description": "General search term to find books. Can be combined with other search fields.",
+      "description": "General search term to find books.",
       "editor": "textfield",
       "prefill": "javascript",
       "example": "python programming"
     },
-    "title": {
-      "title": "Book Title",
-      "type": "string",
-      "description": "Search for books by title. Use title: prefix in query or specify here separately.",
-      "editor": "textfield",
-      "example": "The Great Gatsby"
-    },
     "author": {
       "title": "Author Name",
       "type": "string",
-      "description": "Search for books by author name. Use author: prefix in query or specify here separately.",
+      "description": "Search for books by author name.",
       "editor": "textfield",
       "example": "J.K. Rowling"
     },
@@ -33,37 +26,13 @@
       "editor": "textfield",
       "example": "science fiction"
     },
-    "isbn": {
-      "title": "ISBN",
-      "type": "string",
-      "description": "Search for a specific book by ISBN-10 or ISBN-13.",
-      "editor": "textfield",
-      "example": "9780140328721"
-    },
-    "resultsLimit": {
+    "results_wanted": {
       "title": "Maximum Results",
       "type": "integer",
-      "description": "Maximum number of books to retrieve (1-1000). Default is 100.",
-      "minimum": 1,
-      "maximum": 1000,
-      "default": 100,
+      "description": "Maximum number of books to retrieve.",
+      "default": 20,
+      "prefill": 20,
       "editor": "number"
-    },
-    "offset": {
-      "title": "Results Offset",
-      "type": "integer",
-      "description": "Number of results to skip (for pagination). Default is 0.",
-      "minimum": 0,
-      "default": 0,
-      "editor": "number"
-    },
-    "fields": {
-      "title": "Fields to Return",
-      "type": "string",
-      "description": "Comma-separated list of fields to return (* for all fields). Available fields: key, title, author_name, first_publish_year, isbn, subject, etc.",
-      "default": "*",
-      "editor": "textfield",
-      "example": "key,title,author_name,isbn"
     },
     "sort": {
       "title": "Sort Order",
