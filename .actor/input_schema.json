@@ -9,6 +9,7 @@
       "type": "string",
       "description": "General search term to find books.",
       "editor": "textfield",
+      "default": "javascript",
       "prefill": "javascript",
       "example": "python programming"
     },
@@ -31,7 +32,8 @@
       "type": "integer",
       "description": "Maximum number of books to retrieve.",
       "default": 20,
-      "prefill": 20,
+      "minimum": 1,
+      "maximum": 1000,
       "editor": "number"
     },
     "sort": {
